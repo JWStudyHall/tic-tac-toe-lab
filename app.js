@@ -5,10 +5,10 @@ let board;
 let turn;
 let winner;
 let tie;
-
 /*------------------------ Cached Element References ------------------------*/
 const squareEls = document.querySelectorAll(".sqr");
 const messageEl = document.querySelector("#message");
+const resetBtnEl = document.querySelector("#reset");
 
 /*-------------------------------- Functions --------------------------------*/
 const render = () => {
@@ -93,7 +93,7 @@ const handleClick = (event) => {
   switchPlayerTurn();
   render();
 };
-
+// const resetButton = () => {};
 const init = () => {
   board = ["", "", "", "", "", "", "", "", ""];
   turn = "X";
@@ -107,3 +107,5 @@ init();
 squareEls.forEach((square) => {
   square.addEventListener("click", handleClick);
 });
+
+resetBtnEl.addEventListener("click", init);
